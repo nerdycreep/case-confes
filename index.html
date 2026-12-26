@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Star Keeper’s Quest</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bureau of Lost Things</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Young+Serif&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -38,7 +38,36 @@ body{height:auto;min-height:100dvh;overflow:hidden auto}main{height:auto;min-hei
 #seal{width:min(100%,300px);height:auto;border-radius:0;background:none;padding:0;box-shadow:none;filter:drop-shadow(0 10px 12px #0006)}#seal svg{display:block;width:100%}#lock{width:100%}#lock #seal{margin:auto}
 #letter{max-height:none;overflow:visible;font-size:19px;line-height:1.35;padding:16px 18px}#letter p+p{margin-top:8px}
 .btn{font-size:14px;padding:9px 20px;box-shadow:0 3px 0 #65172a}main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-</style></head><body><div id="bg"></div><main><div id="hud" aria-label="progress">☆☆☆</div>
+#surat p{margin-top:8px}
+</style></head><body>
+<script>
+/* ===== EDIT DI SINI AJA =====
+   Ubah tulisan DI DALAM tanda kutip "...". Jangan hapus kutip atau komanya. */
+const THEIR = "(nama doi)";
+const YOURS = "@gaanggers";
+
+// 5 alasan (muncul pas dia nangkep barang bukti)
+const R = [
+  "The way you light up when you talk about the most random things.",
+  "You look out for people without making a big deal out of it.",
+  "Five minutes with you somehow turns into two hours.",
+  "You make bad days feel so much lighter, even without trying.",
+  "You’re completely, unapologetically yourself.",
+];
+
+// isi surat, satu baris = satu paragraf
+const SURAT = [
+  "Statement from the person who filed this report: it was me.",
+  "I don’t know exactly when it happened. There was no big movie moment, just a lot of little ones, until one day you were the first person I wanted to tell everything to.",
+  "I can’t promise I’ll always get it right. But I really, really like you, and I’m done pretending I don’t.",
+];
+
+// pertanyaan nembak & tulisan setelah dia nerima
+const TANYA = "Will you be mine?";
+const SELESAI = "You and me. Case closed. The heart stays with " + THEIR + ".";
+/* ===== SAMPAI SINI ===== */
+</script>
+<div id="bg"></div><main><div id="hud" aria-label="progress">☆☆☆</div>
 
 <section><h1>Bureau of Lost Things</h1><div class="card">Official summons for <b class="them"></b>. Someone’s heart has gone missing, and you’re our only suspect.</div><p>Solve three tasks to close the case.</p><button class="btn go">Open the case file</button></section>
 
@@ -46,7 +75,7 @@ body{height:auto;min-height:100dvh;overflow:hidden auto}main{height:auto;min-hei
 
 <section hidden><h2>Seize the evidence</h2><p>Each item proves why I adore you.</p><div id="jar"></div><div class="card" id="c2" aria-live="polite">Tap an item before it moves.</div><button class="btn go" hidden>Next trial</button></section>
 
-<section hidden><h2>Declassify the report</h2><div id="lock"><p>Press and hold the wax seal. Don’t let go.</p><br><button id="seal" aria-label="hold to open the envelope"><svg viewBox="0 0 300 200" aria-hidden="true"><rect x="10" y="10" width="280" height="180" rx="6" fill="#fbf1d9" stroke="#8a6a45" stroke-width="2"/><path d="M10 190L120 100M290 190L180 100" stroke="#8a6a45" stroke-width="2" fill="none"/><path d="M10 12L150 122L290 12Z" fill="#f3e2bd" stroke="#8a6a45" stroke-width="2" stroke-linejoin="round"/><path d="M184.0 112.0 L185.1 114.5 L185.7 117.0 L185.7 119.6 L184.9 122.0 L183.5 124.2 L181.5 126.0 L179.4 127.6 L177.4 129.1 L175.6 130.6 L174.2 132.3 L173.0 134.2 L172.1 136.5 L171.0 138.9 L169.8 141.3 L168.1 143.3 L166.0 144.8 L163.6 145.6 L161.0 145.7 L158.3 145.3 L155.8 144.6 L153.4 144.0 L151.1 143.6 L148.9 143.6 L146.6 144.0 L144.2 144.6 L141.7 145.3 L139.0 145.7 L136.4 145.6 L134.0 144.8 L131.9 143.3 L130.2 141.3 L129.0 138.9 L127.9 136.5 L127.0 134.2 L125.8 132.3 L124.4 130.6 L122.6 129.1 L120.6 127.6 L118.5 126.0 L116.5 124.2 L115.1 122.0 L114.3 119.6 L114.3 117.0 L114.9 114.5 L116.0 112.0 L117.3 109.7 L118.4 107.6 L119.2 105.4 L119.5 103.3 L119.6 100.9 L119.4 98.4 L119.4 95.7 L119.7 93.1 L120.6 90.6 L122.1 88.6 L124.1 87.0 L126.6 86.0 L129.2 85.3 L131.7 84.9 L134.1 84.4 L136.2 83.7 L138.1 82.6 L139.9 81.1 L141.9 79.3 L143.9 77.7 L146.3 76.3 L148.7 75.6 L151.3 75.6 L153.7 76.3 L156.1 77.7 L158.1 79.3 L160.1 81.1 L161.9 82.6 L163.8 83.7 L165.9 84.4 L168.3 84.9 L170.8 85.3 L173.4 86.0 L175.9 87.0 L177.9 88.6 L179.4 90.6 L180.3 93.1 L180.6 95.7 L180.6 98.4 L180.4 100.9 L180.5 103.3 L180.8 105.4 L181.6 107.6 L182.7 109.7Z" fill="#8e1c36"/><circle cx="150" cy="112" r="24" fill="#a32a42" stroke="#6d1228" stroke-width="3"/><path d="M150 126C128 112 134 95 144 98Q149 99 150 105Q151 99 156 98C166 95 172 112 150 126Z" fill="#e8b4a0"/></svg></button></div><div id="letter" hidden><p>Dear <span class="them"></span>,</p><p>Statement from the person who filed this report: it was me.</p><p>I don’t know exactly when it happened. There was no big movie moment, just a lot of little ones, until one day you were the first person I wanted to tell everything to.</p><p>I can’t promise I’ll always get it right. But I really, really like you, and I’m done pretending I don’t.</p><p>Yours, <span class="me"></span></p></div><button class="btn go" hidden>One last thing</button></section>
+<section hidden><h2>Declassify the report</h2><div id="lock"><p>Press and hold the wax seal. Don’t let go.</p><br><button id="seal" aria-label="hold to open the envelope"><svg viewBox="0 0 300 200" aria-hidden="true"><rect x="10" y="10" width="280" height="180" rx="6" fill="#fbf1d9" stroke="#8a6a45" stroke-width="2"/><path d="M10 190L120 100M290 190L180 100" stroke="#8a6a45" stroke-width="2" fill="none"/><path d="M10 12L150 122L290 12Z" fill="#f3e2bd" stroke="#8a6a45" stroke-width="2" stroke-linejoin="round"/><path d="M184.0 112.0 L185.1 114.5 L185.7 117.0 L185.7 119.6 L184.9 122.0 L183.5 124.2 L181.5 126.0 L179.4 127.6 L177.4 129.1 L175.6 130.6 L174.2 132.3 L173.0 134.2 L172.1 136.5 L171.0 138.9 L169.8 141.3 L168.1 143.3 L166.0 144.8 L163.6 145.6 L161.0 145.7 L158.3 145.3 L155.8 144.6 L153.4 144.0 L151.1 143.6 L148.9 143.6 L146.6 144.0 L144.2 144.6 L141.7 145.3 L139.0 145.7 L136.4 145.6 L134.0 144.8 L131.9 143.3 L130.2 141.3 L129.0 138.9 L127.9 136.5 L127.0 134.2 L125.8 132.3 L124.4 130.6 L122.6 129.1 L120.6 127.6 L118.5 126.0 L116.5 124.2 L115.1 122.0 L114.3 119.6 L114.3 117.0 L114.9 114.5 L116.0 112.0 L117.3 109.7 L118.4 107.6 L119.2 105.4 L119.5 103.3 L119.6 100.9 L119.4 98.4 L119.4 95.7 L119.7 93.1 L120.6 90.6 L122.1 88.6 L124.1 87.0 L126.6 86.0 L129.2 85.3 L131.7 84.9 L134.1 84.4 L136.2 83.7 L138.1 82.6 L139.9 81.1 L141.9 79.3 L143.9 77.7 L146.3 76.3 L148.7 75.6 L151.3 75.6 L153.7 76.3 L156.1 77.7 L158.1 79.3 L160.1 81.1 L161.9 82.6 L163.8 83.7 L165.9 84.4 L168.3 84.9 L170.8 85.3 L173.4 86.0 L175.9 87.0 L177.9 88.6 L179.4 90.6 L180.3 93.1 L180.6 95.7 L180.6 98.4 L180.4 100.9 L180.5 103.3 L180.8 105.4 L181.6 107.6 L182.7 109.7Z" fill="#8e1c36"/><circle cx="150" cy="112" r="24" fill="#a32a42" stroke="#6d1228" stroke-width="3"/><path d="M150 126C128 112 134 95 144 98Q149 99 150 105Q151 99 156 98C166 95 172 112 150 126Z" fill="#e8b4a0"/></svg></button></div><div id="letter" hidden><p>Dear <span class="them"></span>,</p><div id="surat"></div><p>Yours, <span class="me"></span></p></div><button class="btn go" hidden>One last thing</button></section>
 
 <section hidden><h2 id="q">Will you be mine?</h2><p id="sub">The Bureau needs a verdict. Spin the wheel.</p><div id="ptr">▼</div><div id="stamp" role="img" aria-label="Case closed" hidden><svg viewBox="0 0 240 240">
 <defs><path id="up" d="M36 120a84 84 0 0 1 168 0"/><path id="low" d="M27 120a93 93 0 0 0 186 0"/><filter id="ink"><feTurbulence baseFrequency=".8" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
@@ -58,8 +87,6 @@ body{height:auto;min-height:100dvh;overflow:hidden auto}main{height:auto;min-hei
 <text x="120" y="142" font-size="27" text-anchor="middle" textLength="196" lengthAdjust="spacingAndGlyphs">CASE CLOSED</text></g></svg></div><div id="wheel"></div><button class="btn" id="spin">Spin</button></section>
 </main>
 <script>
-// EDIT DI SINI. Foto: isi nama file, mis. ["1.jpg","2.jpg","3.jpg"], taruh satu folder
-const THEIR="(nama doi)",YOURS="@gaanggers",PHOTOS=["","",""];
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q),el=(t,p)=>p.appendChild(document.createElement(t));
 $$(".them").forEach(e=>e.textContent=THEIR);$$(".me").forEach(e=>e.textContent=YOURS);
 for(let i=0;i<60;i++){const s=el("i",$("#bg"));s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:${Math.random()*3}s`}
@@ -75,7 +102,6 @@ const line=(a,b)=>svg.prepend(add("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke
 const G=P.map(([x,y],i)=>{const g=add("g",{});add("circle",{cx:x,cy:y,r:20,fill:"transparent"},g);add("circle",{cx:x,cy:y,r:7,class:"s"},g);g.onclick=()=>{if(i!=k)return;g.setAttribute("class","on");if(k)line(P[k-1],P[k]);k++;if(k<P.length)G[k].setAttribute("class","nx");else{line(P[9],P[0]);$("#c1").textContent="The missing item is my heart. Last seen with you.";done(1)}};return g});
 G[0].setAttribute("class","nx");
 // 2. fireflies
-const R=["The way you light up when you talk about the most random things.","You look out for people without making a big deal out of it.","Five minutes with you somehow turns into two hours.","You make bad days feel so much lighter, even without trying.","You’re completely, unapologetically yourself."];
 let got=0,F_i=0;const F=R.map(()=>{const f=el("button",$("#jar"));f.className="fly";const it=["📼","☂️","🕰️","💡","🪞"][F_i++];f.textContent=it;f.setAttribute("aria-label","evidence "+it);f.onclick=()=>{$("#c2").textContent=`${got+1}/5 · ${R[got]}`;f.remove();if(++got==5){done(2)}};return f});
 function move(){F.forEach(f=>{f.style.left=Math.random()*82+"%";f.style.top=Math.random()*82+"%"});if(got<5&&n==2)setTimeout(move,1500)}
 // 4. seal
@@ -86,7 +112,8 @@ seal.onkeydown=e=>{if((e.key=="Enter"||e.key==" ")&&!e.repeat)hold()};seal.onkey
 // 5. wheel: every slice is a yes
 ["Yes","YES","Duh, yes","Yes!!","100% yes","Obviously"].forEach((x,i)=>{const s=el("span",$("#wheel"));s.textContent=x;s.style.setProperty("--a",i*60+30+"deg")});
 let spun=false;const spin=$("#spin");
-spin.onclick=()=>{if(spun){$("#q").textContent="It’s official!";$("#sub").textContent="You and me. Case closed. The heart stays with "+THEIR+".";spin.hidden=true;$("#wheel").hidden=$("#ptr").hidden=true;$("#stamp").hidden=false;return}
+spin.onclick=()=>{if(spun){$("#q").textContent="It’s official!";$("#sub").textContent=SELESAI;spin.hidden=true;$("#wheel").hidden=$("#ptr").hidden=true;$("#stamp").hidden=false;return}
 spin.disabled=true;$("#wheel").style.transform=`rotate(${1800+Math.random()*360}deg)`;
 setTimeout(()=>{spun=true;spin.disabled=false;spin.textContent="Accept the verdict";$("#sub").textContent="The verdict is yes. No appeals."},4100)};
+$("#q").textContent=TANYA;SURAT.forEach(t=>{const p=el("p",$("#surat"));p.textContent=t});
 </script></body></html>
